@@ -28,9 +28,21 @@ export function LunarHeader({ currentView, location, onLocationChange }: LunarHe
           <div className="absolute inset-0 rounded-full bg-slate-900 border-2 border-slate-800 shadow-[0_0_60px_rgba(168,85,247,0.3)]">
             <div className="absolute inset-1 rounded-full bg-gradient-to-br from-slate-950 to-black"></div>
           </div>
-          <div className="absolute inset-0 rounded-full overflow-hidden">
-            <div className="w-full h-full bg-black rounded-full"></div>
-            <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-r from-transparent via-white/20 to-transparent opacity-60 group-hover:opacity-80 transition-opacity duration-500"></div>
+          <div className="absolute inset-0 rounded-full overflow-hidden flex items-center justify-center">
+            <svg width="200" height="200" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-full text-white/90 drop-shadow-[0_0_20px_rgba(255,255,255,0.3)]">
+              <path
+                d="M12 2C8.13 2 5 5.13 5 9C5 10.22 5.8 11.29 7 11.77V15H7.5V11.77C8.7 11.29 9.5 10.22 9.5 9C9.5 5.13 15.87 2 12 2ZM13 9C13 10.22 12.2 11.29 11 11.77V15H10.5V11.77C9.3 11.29 8.5 10.22 8.5 9C8.5 5.13 14.87 2 13 2Z"
+                className="fill-current"
+              />
+              <path
+                d="M12 20C13.1 20 14 19.1 14 18C14 16.9 13.1 16 12 16C10.9 16 10 16.9 10 18C10 19.1 10.9 20 12 20ZM12 14C12.6 14 13 13.6 13 13C13 12.4 12.6 12 12 12C11.4 12 11 12.4 11 13C11 13.6 11.4 14 12 14Z"
+                className="fill-current"
+              />
+              <path
+                d="M8.5 7.5C7.67 7.5 7 8.17 7 9C7 9.83 7.67 10.5 8.5 10.5C9.33 10.5 10 9.83 10 9C10 8.17 9.33 7.5 8.5 7.5ZM15.5 7.5C14.67 7.5 14 8.17 14 9C14 9.83 14.67 10.5 15.5 10.5C16.33 10.5 17 9.83 17 9C17 8.17 16.33 7.5 15.5 7.5Z"
+                className="fill-current"
+              />
+            </svg>
           </div>
         </div>
         <div className="absolute -bottom-6 left-1/2 -translate-x-1/2 w-full max-w-xs opacity-0 group-hover:opacity-100 transition-opacity duration-500">

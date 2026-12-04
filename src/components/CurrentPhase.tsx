@@ -1,4 +1,3 @@
-import React from 'react';
 import { MoonIcon } from './MoonIcon';
 import { getMoonPhaseFact } from '../utils/moonFacts';
 

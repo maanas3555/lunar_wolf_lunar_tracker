@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { ArrowLeft, ChevronLeft, ChevronRight } from 'lucide-react';
 import { MoonIcon } from './MoonIcon';
 import { getMonthlyCalendar } from '../utils/lunarCalculations';

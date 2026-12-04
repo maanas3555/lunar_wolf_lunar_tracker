@@ -1,4 +1,3 @@
-import React from 'react';
 import { MapPin, RefreshCw } from 'lucide-react';
 
 interface Location {
@@ -10,10 +9,9 @@ interface Location {
 interface LunarHeaderProps {
   currentView: string;
   location: Location;
-  onLocationChange: (location: Location) => void;
 }
 
-export function LunarHeader({ currentView, location, onLocationChange }: LunarHeaderProps) {
+export function LunarHeader({ currentView, location }: LunarHeaderProps) {
   const currentDate = new Date().toLocaleDateString('en-US', {
     weekday: 'long',
     year: 'numeric',

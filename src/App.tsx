@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { LunarHeader } from './components/LunarHeader';
 import { CurrentPhase } from './components/CurrentPhase';
 import { PhaseCountdown } from './components/PhaseCountdown';
@@ -8,22 +8,22 @@ import { MoonTimes } from './components/MoonTimes';
 import { ForecastView } from './components/ForecastView';
 import { CalendarView } from './components/CalendarView';
 import { StarField } from './components/StarField';
-import { getCurrentMoonPhase, getNextPhase, getLunarData } from './utils/lunarCalculations';
+import { getLunarData } from './utils/lunarCalculations';
 
 export type ViewType = 'main' | 'forecast' | 'calendar';
 
 function App() {
   const [currentView, setCurrentView] = useState<ViewType>('main');
-  const [location, setLocation] = useState({ 
+  const [location] = useState({ 
     name: 'India', 
     lat: 20.5937, 
     lng: 78.9629 
   });
-  const [lunarData, setLunarData] = useState(getLunarData(new Date(), 20.5937, 78.9629));
+  const [lunarData, setLunarData] = useState(getLunarData(new Date(), location.lat));
 
   useEffect(() => {
     const interval = setInterval(() => {
-      setLunarData(getLunarData(new Date(), location.lat, location.lng));
+      setLunarData(getLunarData(new Date(), location.lat));
     }, 60000); // Update every minute
 
     return () => clearInterval(interval);
@@ -31,7 +31,7 @@ function App() {
 
   // Update lunar data when location changes
   useEffect(() => {
-    setLunarData(getLunarData(new Date(), location.lat, location.lng));
+    setLunarData(getLunarData(new Date(), location.lat));
   }, [location]);
 
   const renderView = () => {
@@ -56,7 +56,6 @@ function App() {
             <ZodiacLuck />
             <ActionButtons onViewChange={setCurrentView} />
             <MoonTimes 
-              location={location}
               moonrise={lunarData.moonrise}
               moonset={lunarData.moonset}
             />
@@ -73,7 +72,6 @@ function App() {
           <LunarHeader 
             currentView={currentView}
             location={location}
-            onLocationChange={setLocation}
           />
           <div className="mt-8">
             {renderView()}

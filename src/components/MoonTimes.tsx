@@ -1,19 +1,11 @@
-import React from 'react';
 import { Sunrise, Sunset } from 'lucide-react';
 
-interface Location {
-  name: string;
-  lat: number;
-  lng: number;
-}
-
 interface MoonTimesProps {
-  location: Location;
   moonrise: string;
   moonset: string;
 }
 
-export function MoonTimes({ location, moonrise, moonset }: MoonTimesProps) {
+export function MoonTimes({ moonrise, moonset }: MoonTimesProps) {
   const isPastTime = (timeStr: string) => {
     const now = new Date();
     const [hours, minutes] = timeStr.split(':').map(Number);

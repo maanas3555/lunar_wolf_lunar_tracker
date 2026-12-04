@@ -270,7 +270,7 @@ export function getZodiacLuck(sign: string): ZodiacLuck {
   // Get current moon phase for lunar influence
   const moonPhases = ['New Moon', 'Waxing Crescent', 'First Quarter', 'Waxing Gibbous', 'Full Moon', 'Waning Gibbous', 'Last Quarter', 'Waning Crescent'];
   const currentPhase = moonPhases[Math.floor(Math.random() * moonPhases.length)];
-  const lunarInfluence = lunarInfluences[currentPhase];
+  const lunarInfluence = lunarInfluences[currentPhase as keyof typeof lunarInfluences];
 
   const dailyInsight = `${lunarInfluence.message} The cosmic energies align beautifully with your ${sign} nature, bringing opportunities for growth and transformation.`;
 

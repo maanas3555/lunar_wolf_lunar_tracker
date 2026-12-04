@@ -135,7 +135,7 @@ function formatTimeUntilNext(days: number): string {
 /**
  * Calculate moon rise and set times (simplified calculation)
  */
-function calculateMoonTimes(date: Date, latitude: number, longitude: number): { moonrise: string; moonset: string } {
+function calculateMoonTimes(date: Date, latitude: number): { moonrise: string; moonset: string } {
   // Simplified calculation - in a real app, you'd use more complex astronomical algorithms
   const lunarAge = calculateLunarAge(date);
   const phaseOffset = (lunarAge / LUNAR_CYCLE) * 24; // Hours offset from sun
@@ -177,12 +177,12 @@ export function getNextPhase(): string {
   return nextPhaseInfo.phase;
 }
 
-export function getLunarData(date: Date, latitude: number = 20.5937, longitude: number = 78.9629): LunarData {
+export function getLunarData(date: Date, latitude: number = 20.5937): LunarData {
   const lunarAge = calculateLunarAge(date);
   const illumination = calculateIllumination(lunarAge);
   const currentPhase = getMoonPhaseName(lunarAge);
   const nextPhaseInfo = getNextPhaseInfo(lunarAge);
-  const moonTimes = calculateMoonTimes(date, latitude, longitude);
+  const moonTimes = calculateMoonTimes(date, latitude);
   
   // Calculate phase progress (0-100% through current phase)
   const phaseAngle = (lunarAge / LUNAR_CYCLE) * 360;
@@ -242,7 +242,6 @@ export function getMonthlyCalendar(date: Date): (CalendarDay | null)[] {
   const year = date.getFullYear();
   const month = date.getMonth();
   const firstDay = new Date(year, month, 1);
-  const lastDay = new Date(year, month + 1, 0);
   const startDate = new Date(firstDay);
   startDate.setDate(startDate.getDate() - firstDay.getDay());
   

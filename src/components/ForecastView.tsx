@@ -1,4 +1,3 @@
-import React from 'react';
 import { ArrowLeft } from 'lucide-react';
 import { MoonIcon } from './MoonIcon';
 import { get7DayForecast } from '../utils/lunarCalculations';

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Star, Sparkles, Heart, DollarSign, Briefcase, Users } from 'lucide-react';
 import { getZodiacLuck, zodiacSigns } from '../utils/zodiacLuck';
 

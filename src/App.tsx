@@ -44,7 +44,7 @@ function App() {
   );
 
   return (
-    <div className="min-h-screen relative overflow-hidden bg-[#050508]">
+    <div className="min-h-screen relative overflow-hidden bg-gradient-to-b from-[#0b0c1a] via-[#120a2e] to-[#0f0c29]">
       <StarField />
       <div className="absolute inset-0 -z-10">
         {/* Glowing curved accent lines matching mockup */}

@@ -70,8 +70,10 @@ export function LunarHeader({ currentView, location, onLocationChange }: LunarHe
       </div>
 
       <button
-        onClick={() => {}}
-        className="mt-8 flex items-center justify-center gap-2 rounded-full border border-purple-500/40 bg-gradient-to-r from-purple-500/10 to-transparent px-8 py-3 text-purple-300 font-medium text-sm hover:bg-purple-500/20 hover:text-white hover:border-purple-500/60 transition-all duration-300"
+        onClick={() => {
+          window.scrollTo({ top: window.innerHeight, behavior: 'smooth' });
+        }}
+        className="mt-8 mx-auto flex items-center justify-center gap-2 rounded-full border border-purple-500/40 bg-gradient-to-r from-purple-500/20 to-transparent px-8 py-3 text-purple-300 font-medium text-sm hover:bg-purple-500/30 hover:text-white hover:border-purple-500/60 transition-all duration-300"
       >
         <span className="w-px h-3 bg-current mx-1"></span>
         STAR NOW

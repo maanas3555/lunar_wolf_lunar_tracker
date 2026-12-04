@@ -14,7 +14,7 @@ A modern, responsive lunar phase tracker built with React, TypeScript, Vite, and
 Displays the moon's current phase (New Moon, Waxing Crescent, First Quarter, Waxing Gibbous, Full Moon, Waning Gibbous, Last Quarter, Waning Crescent) with an accurate SVG-rendered moon icon that correctly shows waxing phases illuminated on the right and waning phases illuminated on the left. Includes illumination percentage, a progress bar through the current phase, time remaining until the next phase, and a moon phase fact with cultural significance.
 
 ### Phase Countdown
-Shows a countdown to the next moon phase with current and next phase moon icons side by side, plus a phase progress bar and a "CHECK NEXT POSITION" button.
+Shows a countdown to the next moon phase with current and next phase moon icons side by side, plus a phase progress bar and a "CHECK NEXT POSITION" button. Clicking the button reveals the time until the next phase and detailed next-phase information.
 
 ### Lunar Zodiac Luck
 Select any of the 12 zodiac signs to view today's lunar influence, daily insight, category-based luck ratings (Love, Career, Money, Health, Social), and lucky elements (color, number, stone, element). Ratings are adjusted by the current moon phase modifier.

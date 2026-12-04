@@ -47,9 +47,16 @@ function App() {
     <div className="min-h-screen relative overflow-hidden bg-[#050508]">
       <StarField />
       <div className="absolute inset-0 -z-10">
-        <div className="absolute top-1/4 left-1/4 w-[600px] h-[600px] bg-purple-600/20 blur-[120px] rounded-full animate-pulse"></div>
-        <div className="absolute bottom-1/4 right-1/4 w-[700px] h-[700px] bg-indigo-600/15 blur-[140px] rounded-full animate-[orbit_20s_linear_infinite]"></div>
-        <div className="absolute top-1/2 right-1/6 w-[400px] h-[400px] bg-pink-600/10 blur-[90px] rounded-full"></div>
+        {/* Glowing curved accent lines matching mockup */}
+        <div className="absolute top-1/3 left-1/10 w-full h-full border-t border-purple-500/20 rounded-[50%/10%] rotate-12 animate-[orbit_25s_linear_infinite]"></div>
+        <div className="absolute bottom-1/4 right-1/10 w-full h-full border-b border-indigo-500/15 rounded-[60%/15%] rotate-6 animate-[orbit-reverse_35s_linear_infinite]"></div>
+        <div className="absolute top-1/5 left-1/5 w-full h-full border-t border-pink-500/10 rounded-[40%/8%] rotate-18 animate-[orbit_20s_linear_infinite]"></div>
+        {/* Sparkle dots */}
+        <div className="absolute top-20 left-40 w-1 h-1 bg-white rounded-full blur-sm opacity-70 animate-pulse"></div>
+        <div className="absolute top-40 right-60 w-[0.5px] h-[0.5px] bg-white rounded-full blur opacity-50 animate-[twinkle_4s_ease-in-out_infinite]"></div>
+        <div className="absolute top-60 left-70 w-1 h-1 bg-white rounded-full blur-sm opacity-60 animate-pulse delay-200"></div>
+        <div className="absolute bottom-30 left-20 w-[0.5px] h-[0.5px] bg-white rounded-full blur opacity-80 animate-[twinkle_6s_ease-in-out_infinite] delay-400"></div>
+        <div className="absolute bottom-10 right-20 w-1 h-1 bg-purple-300/80 rounded-full blur-sm opacity-60"></div>
       </div>
       <div className="relative z-10 min-h-screen flex flex-col">
         <LunarHeader currentView={currentView} location={location} onLocationChange={setLocation} />

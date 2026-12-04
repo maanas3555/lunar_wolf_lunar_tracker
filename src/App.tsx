@@ -14,69 +14,45 @@ export type ViewType = 'main' | 'forecast' | 'calendar';
 
 function App() {
   const [currentView, setCurrentView] = useState<ViewType>('main');
-  const [location] = useState({ 
-    name: 'India', 
-    lat: 20.5937, 
-    lng: 78.9629 
+  const [location, setLocation] = useState({
+    name: 'India',
+    lat: 20.5937,
+    lng: 78.9629,
   });
   const [lunarData, setLunarData] = useState(getLunarData(new Date(), location.lat));
 
   useEffect(() => {
     const interval = setInterval(() => {
       setLunarData(getLunarData(new Date(), location.lat));
-    }, 60000); // Update every minute
+    }, 60000);
 
     return () => clearInterval(interval);
   }, [location]);
 
-  // Update lunar data when location changes
   useEffect(() => {
     setLunarData(getLunarData(new Date(), location.lat));
   }, [location]);
 
-  const renderView = () => {
-    switch (currentView) {
-      case 'forecast':
-        return <ForecastView onBack={() => setCurrentView('main')} />;
-      case 'calendar':
-        return <CalendarView onBack={() => setCurrentView('main')} />;
-      default:
-        return (
-          <div className="space-y-8">
-            <CurrentPhase 
-              phase={lunarData.currentPhase}
-              illumination={lunarData.illumination}
-            />
-            <PhaseCountdown 
-              currentPhase={lunarData.currentPhase}
-              nextPhase={lunarData.nextPhase}
-              timeToNext={lunarData.timeToNextPhase}
-              progress={lunarData.phaseProgress}
-            />
-            <ZodiacLuck />
-            <ActionButtons onViewChange={setCurrentView} />
-            <MoonTimes 
-              moonrise={lunarData.moonrise}
-              moonset={lunarData.moonset}
-            />
-          </div>
-        );
-    }
-  };
+  const renderMain = () => (
+    <div className="space-y-8">
+      <CurrentPhase phase={lunarData.currentPhase} illumination={lunarData.illumination} />
+      <PhaseCountdown currentPhase={lunarData.currentPhase} nextPhase={lunarData.nextPhase} progress={lunarData.phaseProgress} />
+      <MoonTimes moonrise={lunarData.moonrise} moonset={lunarData.moonset} />
+      <ZodiacLuck />
+      <ActionButtons onViewChange={setCurrentView} />
+    </div>
+  );
 
   return (
-    <div className="min-h-screen relative overflow-hidden bg-gradient-to-b from-indigo-950 via-purple-950 to-slate-900">
+    <div className="min-h-screen relative overflow-hidden bg-gradient-to-br from-[#0a0a0f] via-[#120a1a] to-[#0a0a1a]">
       <StarField />
-      <div className="relative z-10 min-h-screen">
-        <div className="container mx-auto px-4 py-8">
-          <LunarHeader 
-            currentView={currentView}
-            location={location}
-          />
-          <div className="mt-8">
-            {renderView()}
+      <div className="relative z-10 min-h-screen flex flex-col">
+        <LunarHeader currentView={currentView} location={location} onLocationChange={setLocation} />
+        <main className="flex-1 container mx-auto px-4 py-6">
+          <div className="space-y-8">
+            {currentView === 'main' ? renderMain() : currentView === 'forecast' ? <ForecastView onBack={() => setCurrentView('main')} /> : <CalendarView onBack={() => setCurrentView('main')} />}
           </div>
-        </div>
+        </main>
       </div>
     </div>
   );

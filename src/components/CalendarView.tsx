@@ -23,9 +23,9 @@ export function CalendarView({ onBack }: CalendarViewProps) {
     setCurrentDate(newDate);
   };
 
-  const monthName = currentDate.toLocaleDateString('en-US', { 
-    month: 'long', 
-    year: 'numeric' 
+  const monthName = currentDate.toLocaleDateString('en-US', {
+    month: 'long',
+    year: 'numeric',
   });
 
   const weekdays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
@@ -35,79 +35,66 @@ export function CalendarView({ onBack }: CalendarViewProps) {
   };
 
   return (
-    <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <div className="flex items-center space-x-4">
-          <button
-            onClick={onBack}
-            className="p-2 bg-slate-800/50 hover:bg-slate-700/50 rounded-lg border border-slate-600/50 transition-colors"
-          >
-            <ArrowLeft className="w-5 h-5 text-slate-300" />
-          </button>
-          <h2 className="text-2xl font-bold text-white">Monthly Lunar Calendar</h2>
-        </div>
+    <div className="space-y-6 fade-in">
+      <div className="flex items-center gap-4">
+        <button
+          onClick={onBack}
+          className="glass-panel p-2.5 hover:bg-slate-800/60 transition-colors"
+        >
+          <ArrowLeft className="w-5 h-5 text-slate-300" />
+        </button>
+        <h2 className="text-xl font-light text-white tracking-tight uppercase">Monthly Calendar</h2>
       </div>
 
-      <div className="bg-slate-800/20 backdrop-blur-xl rounded-2xl border border-slate-700/30 p-6">
-        {/* Calendar Header */}
+      <div className="glass-card p-6">
         <div className="flex items-center justify-between mb-6">
           <button
             onClick={previousMonth}
-            className="p-2 hover:bg-slate-700/50 rounded-lg transition-colors"
+            className="glass-panel p-2 hover:bg-slate-800/60 transition-colors"
           >
             <ChevronLeft className="w-5 h-5 text-slate-300" />
           </button>
-          
-          <h3 className="text-xl font-semibold text-white">{monthName}</h3>
-          
+
+          <h3 className="text-lg font-light text-white tracking-tight">{monthName}</h3>
+
           <button
             onClick={nextMonth}
-            className="p-2 hover:bg-slate-700/50 rounded-lg transition-colors"
+            className="glass-panel p-2 hover:bg-slate-800/60 transition-colors"
           >
             <ChevronRight className="w-5 h-5 text-slate-300" />
           </button>
         </div>
 
-        {/* Weekday Headers */}
-        <div className="grid grid-cols-7 gap-2 mb-4">
-          {weekdays.map(day => (
-            <div key={day} className="text-center text-sm font-medium text-slate-400 py-2">
+        <div className="grid grid-cols-7 gap-1 mb-3">
+          {weekdays.map((day) => (
+            <div
+              key={day}
+              className="text-center text-[10px] font-medium text-slate-500 py-1.5 uppercase tracking-wider"
+            >
               {day}
             </div>
           ))}
         </div>
 
-        {/* Calendar Grid */}
-        <div className="grid grid-cols-7 gap-2">
+        <div className="grid grid-cols-7 gap-1">
           {calendar.map((day, index) => (
             <div
               key={index}
-              className={`aspect-square p-2 rounded-lg border transition-all duration-200 ${
-                day ? (
-                  isToday(day.date) 
-                    ? 'bg-purple-600/30 border-purple-400/50' 
-                    : 'bg-slate-800/30 border-slate-600/30 hover:bg-slate-700/40'
-                ) : 'border-transparent'
+              className={`aspect-square rounded-xl p-1.5 border transition-all duration-200 flex flex-col items-center justify-center ${
+                day
+                  ? isToday(day.date)
+                    ? 'bg-purple-600/20 border-purple-500/50'
+                    : 'bg-slate-800/30 border-slate-700/50 hover:bg-slate-700/50 hover:border-slate-600/60'
+                  : 'border-transparent'
               }`}
             >
               {day && (
-                <div className="h-full flex flex-col items-center justify-between">
-                  <span className={`text-sm font-medium ${
-                    isToday(day.date) ? 'text-purple-200' : 'text-white'
-                  }`}>
+                <div className="h-full flex flex-col items-center justify-center space-y-1">
+                  <span className={`text-xs font-medium ${isToday(day.date) ? 'text-purple-300' : 'text-white'}`}>
                     {day.date.getDate()}
                   </span>
-                  
-                  <div className="flex flex-col items-center space-y-1">
-                    <MoonIcon 
-                      phase={day.phase} 
-                      size="small" 
-                      illumination={day.illumination}
-                    />
-                    <span className="text-xs text-slate-400 capitalize">
-                      {day.phase.split(' ')[0]}
-                    </span>
-                  </div>
+                  <MoonIcon phase={day.phase} size="small" illumination={day.illumination} />
+                  <span className="text-[9px] text-slate-500 capitalize">{day.phase.split(' ')[0]}</span>
                 </div>
               )}
             </div>

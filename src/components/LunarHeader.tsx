@@ -9,75 +9,76 @@ interface Location {
 interface LunarHeaderProps {
   currentView: string;
   location: Location;
+  onLocationChange: (location: Location) => void;
 }
 
-export function LunarHeader({ currentView, location }: LunarHeaderProps) {
+export function LunarHeader({ currentView, location, onLocationChange }: LunarHeaderProps) {
   const currentDate = new Date().toLocaleDateString('en-US', {
     weekday: 'long',
     year: 'numeric',
     month: 'long',
-    day: 'numeric'
+    day: 'numeric',
   });
 
   return (
-    <div className="text-center space-y-6">
-      {/* Enhanced Logo */}
-      <div className="flex flex-col items-center space-y-4">
-        <div className="relative group">
-          <div className="w-24 h-24 rounded-full bg-gradient-to-br from-purple-400 to-indigo-600 p-1 animate-pulse">
-            <div className="w-full h-full rounded-full bg-gradient-to-br from-purple-950 to-indigo-950 flex items-center justify-center relative overflow-hidden">
-              <div className="w-8 h-8 bg-gradient-to-br from-purple-300 to-pink-300 transform rotate-45 rounded-sm shadow-lg group-hover:scale-110 transition-transform duration-300"></div>
-              <div className="absolute inset-0 bg-gradient-to-br from-transparent via-purple-400/20 to-transparent animate-spin-slow"></div>
-            </div>
+    <div className="text-center space-y-8 fade-in">
+      {/* Hero Moon Visualization */}
+      <div className="relative w-full max-w-md mx-auto group">
+        <div className="relative w-48 h-48 mx-auto">
+          <div className="absolute inset-0 rounded-full bg-slate-900 border-2 border-slate-800 shadow-[0_0_60px_rgba(168,85,247,0.3)]">
+            <div className="absolute inset-1 rounded-full bg-gradient-to-br from-slate-950 to-black"></div>
           </div>
-          <div className="absolute inset-0 rounded-full bg-purple-500/20 blur-xl group-hover:bg-purple-400/30 transition-colors duration-300"></div>
+          <div className="absolute inset-0 rounded-full overflow-hidden">
+            <div className="w-full h-full bg-black rounded-full"></div>
+            <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-r from-transparent via-white/20 to-transparent opacity-60 group-hover:opacity-80 transition-opacity duration-500"></div>
+          </div>
         </div>
-        
-        <div className="space-y-2">
-          <div className="text-sm font-medium text-purple-300 tracking-wider uppercase">
-            LUNAR WOLF
-          </div>
-          <h1 className="text-4xl sm:text-5xl font-bold bg-gradient-to-r from-purple-400 via-pink-300 to-indigo-300 bg-clip-text text-transparent">
-            Lunar Tracker
-          </h1>
-          <div className="flex items-center justify-center space-x-2 text-purple-300/80">
-            <div className="w-2 h-2 bg-purple-400 rounded-full animate-pulse"></div>
-            <div className="w-1 h-1 bg-pink-400 rounded-full animate-pulse delay-75"></div>
-            <div className="w-2 h-2 bg-indigo-400 rounded-full animate-pulse delay-150"></div>
-          </div>
+        <div className="absolute -bottom-6 left-1/2 -translate-x-1/2 w-full max-w-xs opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+          <p className="text-xs text-purple-300/70 text-center">{location.name} • {location.lat.toFixed(2)}°, {location.lng.toFixed(2)}°</p>
         </div>
       </div>
 
-      <p className="text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed">
-        Discover the celestial dance of the moon through its eternal cycle of phases
-      </p>
-
-      {/* Date and Location */}
-      <div className="flex flex-col sm:flex-row items-center justify-center space-y-2 sm:space-y-0 sm:space-x-4 text-slate-400">
-        <span className="text-sm">Today • {currentDate}</span>
-        <div className="hidden sm:block w-px h-4 bg-slate-600"></div>
-        <button className="px-3 py-1 rounded-full bg-indigo-900/30 text-xs font-medium text-indigo-300 border border-indigo-700/50 hover:bg-indigo-800/30 transition-colors">
-          Today
-        </button>
+      {/* Hero Typography */}
+      <div className="space-y-2">
+        <div className="flex items-center justify-center gap-2 text-white font-mono text-xl tracking-widest">
+          FIND
+          <span className="w-px h-3 bg-white mx-1 self-center opacity-50 animate-pulse"></span>
+          <span className="text-purple-400">✦</span>
+          THE
+        </div>
+        <h1 className="text-4xl sm:text-5xl font-light text-white tracking-tighter text-balance leading-[0.9]">
+          PERFECT
+        </h1>
+        <h1 className="text-4xl sm:text-5xl font-light text-white tracking-tighter text-balance leading-[0.9]">
+          MOMENT
+        </h1>
+        <p className="text-sm text-slate-500 mt-2 uppercase tracking-widest font-medium">
+          {currentDate}
+        </p>
       </div>
 
-      {/* Location Display */}
+      <button
+        onClick={() => {}}
+        className="mt-8 flex items-center justify-center gap-2 rounded-full border border-purple-500/40 bg-gradient-to-r from-purple-500/10 to-transparent px-8 py-3 text-purple-300 font-medium text-sm hover:bg-purple-500/20 hover:text-white hover:border-purple-500/60 transition-all duration-300"
+      >
+        <span className="w-px h-3 bg-current mx-1"></span>
+        STAR NOW
+        <span className="w-px h-3 bg-current mx-1"></span>
+      </button>
+
+      {/* Location */}
       {currentView === 'main' && (
-        <div className="max-w-md mx-auto bg-slate-800/30 backdrop-blur-lg rounded-2xl border border-slate-700/50 p-4 hover:bg-slate-800/40 transition-colors">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center space-x-3">
-              <MapPin className="w-5 h-5 text-indigo-400" />
-              <div className="text-left">
-                <div className="font-medium text-white">{location.name}</div>
-                <div className="text-xs text-slate-400">
-                  {location.lat.toFixed(4)}°, {location.lng.toFixed(4)}°
-                </div>
-              </div>
-            </div>
-            <button className="p-2 rounded-lg hover:bg-slate-700/50 transition-colors group">
-              <RefreshCw className="w-4 h-4 text-slate-400 group-hover:rotate-180 transition-transform duration-300" />
-            </button>
-          </div>
+        <div className="mt-8 flex items-center justify-center gap-3">
+          <button
+            onClick={() => onLocationChange(location)}
+            className="flex items-center gap-2 rounded-lg border border-slate-800 bg-slate-900/50 px-3 py-1.5 text-xs text-slate-400 hover:text-white hover:border-slate-600 transition-colors"
+          >
+            <MapPin className="w-3 h-3 text-slate-500" />
+            {location.name}
+          </button>
+          <button className="p-1.5 rounded-lg hover:bg-slate-800/60 transition-colors">
+            <RefreshCw className="w-4 h-4 text-slate-500 group-hover:rotate-180 transition-transform duration-500" />
+          </button>
         </div>
       )}
     </div>

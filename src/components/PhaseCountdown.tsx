@@ -1,72 +1,54 @@
-import { Clock } from 'lucide-react';
 import { MoonIcon } from './MoonIcon';
 
 interface PhaseCountdownProps {
   currentPhase: string;
   nextPhase: string;
-  timeToNext: string;
   progress: number;
 }
 
-export function PhaseCountdown({ currentPhase, nextPhase, timeToNext, progress }: PhaseCountdownProps) {
+export function PhaseCountdown({ currentPhase, nextPhase, progress }: PhaseCountdownProps) {
   return (
-    <div className="bg-slate-800/20 backdrop-blur-xl rounded-2xl border border-slate-700/30 p-6">
-      <div className="flex items-center space-x-3 mb-6">
-        <Clock className="w-5 h-5 text-indigo-400" />
-        <h3 className="text-xl font-semibold text-white">Next Phase Countdown</h3>
-      </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
-        {/* Current Phase */}
-        <div className="text-center space-y-3">
-          <MoonIcon phase={currentPhase} size="medium" illumination={progress} />
-          <div>
-            <div className="text-sm text-slate-400">Current</div>
-            <div className="font-medium text-white">{currentPhase}</div>
+    <div className="glass-card fade-in p-6">
+      <div className="flex items-center justify-between mb-6">
+        <div className="flex items-center gap-2">
+          <div className="w-8 h-8 rounded-full bg-gradient-to-br from-purple-500 to-indigo-600 flex items-center justify-center text-white text-xs font-bold">
+            {new Date().toLocaleDateString('en-US', { day: 'numeric' })}
           </div>
-        </div>
-
-        {/* Countdown */}
-        <div className="text-center space-y-3">
-          <div className="flex items-center justify-center">
-            <div className="w-8 h-0.5 bg-gradient-to-r from-transparent via-purple-400 to-transparent"></div>
-            <div className="mx-3 text-purple-400">
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-              </svg>
+          <div>
+            <div className="text-[10px] text-purple-400 uppercase font-bold tracking-wider">
+              {new Date().toLocaleDateString('en-US', { month: 'short' }).toUpperCase()}
             </div>
-            <div className="w-8 h-0.5 bg-gradient-to-r from-transparent via-purple-400 to-transparent"></div>
-          </div>
-          <div className="space-y-1">
-            <div className="text-2xl font-bold text-white">{timeToNext}</div>
-            <div className="text-sm text-slate-400">remaining</div>
           </div>
         </div>
-
-        {/* Next Phase */}
-        <div className="text-center space-y-3">
-          <MoonIcon phase={nextPhase} size="medium" illumination={0} />
-          <div>
-            <div className="text-sm text-slate-400">Next</div>
-            <div className="font-medium text-white">{nextPhase}</div>
-          </div>
+        <div className="text-xs font-medium text-slate-400 uppercase tracking-wider">
+          Current Moon Position
         </div>
       </div>
 
-      {/* Progress Bar */}
-      <div className="mt-6 space-y-2">
-        <div className="flex justify-between text-sm text-slate-400">
-          <span>Phase Progress</span>
-          <span>{Math.round(progress)}%</span>
-        </div>
-        <div className="h-2 bg-slate-700 rounded-full overflow-hidden">
-          <div 
-            className="h-full bg-gradient-to-r from-purple-500 via-pink-500 to-indigo-500 rounded-full transition-all duration-1000 ease-out relative"
-            style={{ width: `${progress}%` }}
-          >
-            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent animate-pulse"></div>
-          </div>
-        </div>
+      <div className="relative flex items-center justify-center gap-6 mb-8">
+        <MoonIcon phase={currentPhase} size="medium" illumination={progress} />
+        <div className="absolute -top-2 -right-2 w-10 h-10 rounded-full bg-purple-500/20 border border-purple-500/40 flex items-center justify-center animate-pulse-glow"></div>
+      </div>
+
+      <div className="text-center mb-8">
+        <h2 className="text-5xl md:text-7xl font-light text-white tracking-tighter leading-[0.85]">
+          {currentPhase.toUpperCase()}
+        </h2>
+        <p className="mt-4 text-sm text-slate-500 font-medium uppercase tracking-widest">
+          Illumination {progress}%
+        </p>
+      </div>
+
+      {/* Check Next Position Button */}
+      <div className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-purple-900/30 to-indigo-900/30 border border-purple-500/30 p-1">
+        <button
+          className="relative flex w-full items-center justify-center gap-2 rounded-[1.75rem] border border-transparent bg-transparent px-6 py-4 text-left text-sm font-medium text-white transition-colors hover:text-purple-300 focus:outline-none"
+        >
+          <MoonIcon phase={nextPhase} size="small" illumination={progress} />
+          <span className="font-light uppercase tracking-widest">
+            check ✦ next position
+          </span>
+        </button>
       </div>
     </div>
   );

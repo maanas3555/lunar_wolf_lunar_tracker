@@ -1,12 +1,16 @@
 import { MoonIcon } from './MoonIcon';
+import { useState } from 'react';
 
 interface PhaseCountdownProps {
   currentPhase: string;
   nextPhase: string;
+  timeToNext: string;
   progress: number;
 }
 
-export function PhaseCountdown({ currentPhase, nextPhase, progress }: PhaseCountdownProps) {
+export function PhaseCountdown({ currentPhase, nextPhase, timeToNext, progress }: PhaseCountdownProps) {
+  const [showNext, setShowNext] = useState(false);
+
   return (
     <div className="glass-card fade-in p-6">
       <div className="flex items-center justify-between mb-6">
@@ -42,14 +46,47 @@ export function PhaseCountdown({ currentPhase, nextPhase, progress }: PhaseCount
       {/* Check Next Position Button */}
       <div className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-purple-900/30 to-indigo-900/30 border border-purple-500/30 p-1">
         <button
-          className="relative flex w-full items-center justify-center gap-2 rounded-[1.75rem] border border-transparent bg-transparent px-6 py-4 text-left text-sm font-medium text-white transition-colors hover:text-purple-300 focus:outline-none"
+          onClick={() => setShowNext(!showNext)}
+          className={`relative flex w-full items-center justify-center gap-2 rounded-[1.75rem] border border-transparent bg-transparent px-6 py-4 text-left text-sm font-medium text-white transition-colors hover:text-purple-300 focus:outline-none ${showNext ? 'bg-purple-500/20 border-purple-500/60' : ''}`}
         >
           <MoonIcon phase={nextPhase} size="small" illumination={progress} />
           <span className="font-light uppercase tracking-widest">
-            check ✦ next position
+            {showNext ? 'hide ✦ next position' : 'check ✦ next position'}
           </span>
         </button>
       </div>
+
+      {/* Next Phase Details Reveal */}
+      {showNext && (
+        <div className="mt-6 glass-panel p-5 border-purple-500/40 animate-[fade-in_0.4s_ease-out_forwards]">
+          <div className="flex items-center gap-2 mb-3">
+            <MoonIcon phase={nextPhase} size="medium" illumination={progress} />
+            <h3 className="font-light text-white text-xl tracking-tight uppercase">
+              Next Position: {nextPhase}
+            </h3>
+          </div>
+          <div className="text-center space-y-2">
+            <div className="text-2xl font-bold text-purple-300">{timeToNext}</div>
+            <p className="text-sm text-slate-500 uppercase tracking-widest font-medium">
+              Time until {nextPhase.toLowerCase()}
+            </p>
+          </div>
+          <div className="mt-4 space-y-1">
+            <div className="flex justify-between text-xs font-medium text-slate-400 uppercase tracking-wider">
+              <span>Current Phase</span>
+              <span>{currentPhase}</span>
+            </div>
+            <div className="flex justify-between text-xs font-medium text-slate-400 uppercase tracking-wider">
+              <span>Next Phase</span>
+              <span>{nextPhase}</span>
+            </div>
+            <div className="flex justify-between text-xs font-medium text-slate-400 uppercase tracking-wider">
+              <span>Illumination</span>
+              <span>{progress}%</span>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

@@ -36,7 +36,7 @@ function App() {
   const renderMain = () => (
     <div className="space-y-8">
       <CurrentPhase phase={lunarData.currentPhase} illumination={lunarData.illumination} />
-      <PhaseCountdown currentPhase={lunarData.currentPhase} nextPhase={lunarData.nextPhase} progress={lunarData.phaseProgress} />
+      <PhaseCountdown currentPhase={lunarData.currentPhase} nextPhase={lunarData.nextPhase} timeToNext={lunarData.timeToNextPhase} progress={lunarData.phaseProgress} />
       <MoonTimes moonrise={lunarData.moonrise} moonset={lunarData.moonset} />
       <ZodiacLuck />
       <ActionButtons onViewChange={setCurrentView} />

@@ -44,8 +44,13 @@ function App() {
   );
 
   return (
-    <div className="min-h-screen relative overflow-hidden bg-gradient-to-br from-[#0a0a0f] via-[#120a1a] to-[#0a0a1a]">
+    <div className="min-h-screen relative overflow-hidden bg-[#050508]">
       <StarField />
+      <div className="absolute inset-0 -z-10">
+        <div className="absolute top-1/4 left-1/4 w-[600px] h-[600px] bg-purple-600/20 blur-[120px] rounded-full animate-pulse"></div>
+        <div className="absolute bottom-1/4 right-1/4 w-[700px] h-[700px] bg-indigo-600/15 blur-[140px] rounded-full animate-[orbit_20s_linear_infinite]"></div>
+        <div className="absolute top-1/2 right-1/6 w-[400px] h-[400px] bg-pink-600/10 blur-[90px] rounded-full"></div>
+      </div>
       <div className="relative z-10 min-h-screen flex flex-col">
         <LunarHeader currentView={currentView} location={location} onLocationChange={setLocation} />
         <main className="flex-1 container mx-auto px-4 py-6">
